@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Brain — Intelligent Robot Computing | RoboCore AI</title>
+    <meta name="description"
+        content="Explore AI components for robots: computer vision, speech recognition, neural network hardware, sensor fusion, and on-board ML processing." />
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, rgba(123, 47, 255, 0.07), rgba(0, 212, 255, 0.05));
+            border-bottom: 1px solid var(--border-color);
+            padding: 7rem 0 3rem;
+            text-align: center;
+        }
+
+        /* AI Pillars */
+        .pillar-section {
+            padding: 5rem 0;
+        }
+
+        .pillar-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .pillar-card.blue::after {
+            background: linear-gradient(90deg, var(--accent-blue), transparent);
+        }
+
+        .pillar-card.cyan::after {
+            background: linear-gradient(90deg, var(--accent-cyan), transparent);
+        }
+
+        .pillar-card.purple::after {
+            background: linear-gradient(90deg, var(--accent-purple), transparent);
+        }
+
+        .pillar-card.orange::after {
+            background: linear-gradient(90deg, var(--accent-orange), transparent);
+        }
+
+        .pillar-card:hover {
+            border-color: var(--border-glow);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .pillar-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .pillar-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .pillar-card p {
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pillar-items {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .pillar-items li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            padding: 0.4rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .pillar-items li:last-child {
+            border-bottom: none;
+        }
+
+        .pillar-items li::before {
+            content: '▸';
+            color: var(--accent-cyan);
+        }
+
+        /* Hardware Comparison */
+        .comparison-section {
+            padding: 0 0 5rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: rgba(0, 212, 255, 0.06);
+            padding: 1rem 1.2rem;
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-table td {
+            padding: 1rem 1.2rem;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            vertical-align: middle;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover td {
+            background: rgba(0, 212, 255, 0.03);
+        }
+
+        .perf-bar {
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+            width: 120px;
+        }
+
+        .perf-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+        }
+
+        /* Neural Network Viz */
+        .nn-section {
+            padding: 0 0 6rem;
+        }
+
+        .nn-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+        }
+
+        .nn-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 2rem 0;
+            overflow-x: auto;
+        }
+
+        .nn-layer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            min-width: 80px;
+        }
+
+        .nn-layer-label {
+            font-family: var(--font-display);
+            font-size: 0.62rem;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .nn-nodes {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nn-node {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-blue);
+            background: rgba(0, 212, 255, 0.08);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .nn-arrow {
+            font-size: 1.5rem;
+            color: var(--border-glow);
+            flex: 1;
+            text-align: center;
+        }
+
+        /* Use Cases */
+        .usecases-section {
+            padding: 0 0 6rem;
+        }
+
+        .usecase-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .usecase-card:hover {
+            border-color: var(--border-glow);
+            transform: translateY(-4px);
+        }
+
+        .usecase-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .usecase-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .usecase-card p {
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon-wrap">🤖</div>
+            <span class="logo-text">ROBOCORE AI</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="parts.html">Parts Catalog</a></li>
+            <li><a href="ai-brain.html" class="active">AI Brain</a></li>
+            <li><a href="build-guide.html">Build Guide</a></li>
+            <li><a href="parts.html" class="nav-cta">Explore Parts</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleNav()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <div class="page-hero">
+        <div class="container">
+            <span class="section-tag">Artificial Intelligence</span>
+            <h1 style="margin-top:1rem">The Robot <span class="highlight">AI Brain</span></h1>
+            <p>Hardware, software, and architectures that give robots the ability to see, understand, decide, and act
+                intelligently in the real world.</p>
+        </div>
+    </div>
+
+    <!-- AI Pillars -->
+    <section class="pillar-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Core AI Domains</span>
+                <h2 class="section-title">Four Pillars of <span class="highlight">Robot Intelligence</span></h2>
+                <p class="section-subtitle">Every AI-powered robot relies on these four primary domains working together
+                    in real-time.</p>
+            </div>
+
+            <div class="grid-4">
+                <div class="pillar-card blue animate-on-scroll">
+                    <span class="pillar-icon">👁️</span>
+                    <h3>Computer Vision</h3>
+                    <p>Enables robots to perceive and interpret the visual world — detecting, tracking, and
+                        understanding objects in real time.</p>
+                    <ul class="pillar-items">
+                        <li>Object Detection (YOLO, SSD)</li>
+                        <li>Semantic Segmentation</li>
+                        <li>Depth Estimation</li>
+                        <li>Facial Recognition</li>
+                        <li>Optical Flow Tracking</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card cyan animate-on-scroll animate-delay-1">
+                    <span class="pillar-icon">🗣️</span>
+                    <h3>Natural Language & Speech</h3>
+                    <p>Allows robots to listen, understand, and respond to human speech using on-device or cloud NLP/TTS
+                        stacks.</p>
+                    <ul class="pillar-items">
+                        <li>Wake-Word Detection</li>
+                        <li>Speech-to-Text (Whisper)</li>
+                        <li>NLU & Intent Recognition</li>
+                        <li>Text-to-Speech (TTS)</li>
+                        <li>Dialogue Management</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card purple animate-on-scroll animate-delay-2">
+                    <span class="pillar-icon">🧭</span>
+                    <h3>Navigation & Planning</h3>
+                    <p>Enables robots to localize themselves, map the environment, and plan collision-free paths to
+                        target locations.</p>
+                    <ul class="pillar-items">
+                        <li>SLAM (Simultaneous Mapping)</li>
+                        <li>A* / Dijkstra Path Planning</li>
+                        <li>Reinforcement Learning Nav</li>
+                        <li>Sensor Fusion (IMU + Lidar)</li>
+                        <li>ROS 2 Nav Stack</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card orange animate-on-scroll animate-delay-3">
+                    <span class="pillar-icon">🤖</span>
+                    <h3>Robot Learning</h3>
+                    <p>Machine learning techniques that allow robots to improve through experience, simulation, and
+                        human demonstrations.</p>
+                    <ul class="pillar-items">
+                        <li>Reinforcement Learning</li>
+                        <li>Imitation Learning</li>
+                        <li>Transfer Learning</li>
+                        <li>Sim-to-Real Transfer</li>
+                        <li>Continual Learning</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Hardware Comparison -->
+    <section class="comparison-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Processing Units</span>
+                <h2 class="section-title">AI Hardware <span class="highlight">Comparison</span></h2>
+                <p class="section-subtitle">Choose the right AI processor for your robot's performance needs and power
+                    budget.</p>
+            </div>
+
+            <div class="animate-on-scroll" style="overflow-x:auto">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Device</th>
+                            <th>AI Performance</th>
+                            <th>Power Draw</th>
+                            <th>RAM</th>
+                            <th>Frameworks</th>
+                            <th>Best For</th>
+                            <th>Difficulty</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Raspberry Pi 4</strong><br><span
+                                    style="font-size:0.8rem;color:var(--text-muted)">ARM A72 CPU</span></td>
+                            <td>
+                                <div class="perf-bar">
+                                    <div class="perf-fill" style="width:20%"></div>
+                                </div>
+                                <span style="font-size:0.78rem;color:var(--text-muted)">~13 GFLOPS</span>
+                            </td>
+                            <td>5–7W</td>
+                            <td>4–8 GB</td>
+                            <td>TF Lite, ONNX</td>
+                            <td>Prototyping</td>
+                            <td><span class="badge badge-cyan">Beginner</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Google Coral USB</strong><br><span
+                                    style="font-size:0.8rem;color:var(--text-muted)">Edge TPU</span></td>
+                            <td>
+                                <div class="perf-bar">
+                                    <div class="perf-fill" style="width:35%"></div>
+                                </div>
+                                <span style="font-size:0.78rem;color:var(--text-muted)">4 TOPS</span>
+                            </td>
+                            <td>2W</td>
+                            <td>USB</td>
+                            <td>TF Lite Only</td>
+                            <td>Vision Inference</td>
+                            <td><span class="badge badge-cyan">Easy</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Intel NCS 2</strong><br><span
+                                    style="font-size:0.8rem;color:var(--text-muted)">Myriad X VPU</span></td>
+                            <td>
+                                <div class="perf-bar">
+                                    <div class="perf-fill" style="width:35%"></div>
+                                </div>
+                                <span style="font-size:0.78rem;color:var(--text-muted)">4 TOPS</span>
+                            </td>
+                            <td>4W</td>
+                            <td>USB</td>
+                            <td>OpenVINO</td>
+                            <td>Edge Inference</td>
+                            <td><span class="badge badge-blue">Intermediate</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Jetson Nano</strong><br><span
+                                    style="font-size:0.8rem;color:var(--text-muted)">Maxwell GPU</span></td>
+                            <td>
+                                <div class="perf-bar">
+                                    <div class="perf-fill" style="width:55%"></div>
+                                </div>
+                                <span style="font-size:0.78rem;color:var(--text-muted)">472 GFLOPS</span>
+                            </td>
+                            <td>5–10W</td>
+                            <td>4 GB</td>
+                            <td>TF, PyTorch, ROS</td>
+                            <td>Vision + Nav</td>
+                            <td><span class="badge badge-blue">Intermediate</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Jetson Xavier NX</strong><br><span
+                                    style="font-size:0.8rem;color:var(--text-muted)">Volta GPU + DLA</span></td>
+                            <td>
+                                <div class="perf-bar">
+                                    <div class="perf-fill" style="width:80%"></div>
+                                </div>
+                                <span style="font-size:0.78rem;color:var(--text-muted)">21 TOPS</span>
+                            </td>
+                            <td>10–15W</td>
+                            <td>8 GB</td>
+                            <td>Full CUDA Stack</td>
+                            <td>Advanced Robotics</td>
+                            <td><span class="badge badge-purple">Advanced</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Jetson AGX Orin</strong><br><span
+                                    style="font-size:0.8rem;color:var(--text-muted)">Ampere GPU</span></td>
+                            <td>
+                                <div class="perf-bar">
+                                    <div class="perf-fill" style="width:100%"></div>
+                                </div>
+                                <span style="font-size:0.78rem;color:var(--text-muted)">275 TOPS</span>
+                            </td>
+                            <td>15–40W</td>
+                            <td>64 GB</td>
+                            <td>All Frameworks</td>
+                            <td>Full Autonomy</td>
+                            <td><span class="badge badge-orange">Expert</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Neural Network Diagram -->
+    <section class="nn-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Deep Learning</span>
+                <h2 class="section-title">Neural Network <span class="highlight">Architecture</span></h2>
+                <p class="section-subtitle">How sensor data flows through layers of a neural network to produce
+                    intelligent robot actions.</p>
+            </div>
+
+            <div class="nn-card animate-on-scroll">
+                <div class="nn-diagram">
+                    <div class="nn-layer">
+                        <span class="nn-layer-label">Input<br>Layer</span>
+                        <div class="nn-nodes">
+                            <div class="nn-node" style="animation-delay:0s"></div>
+                            <div class="nn-node" style="animation-delay:0.3s"></div>
+                            <div class="nn-node" style="animation-delay:0.6s"></div>
+                            <div class="nn-node" style="animation-delay:0.9s"></div>
+                        </div>
+                    </div>
+                    <div class="nn-arrow">→</div>
+                    <div class="nn-layer">
+                        <span class="nn-layer-label">Hidden<br>Layer 1</span>
+                        <div class="nn-nodes">
+                            <div class="nn-node"
+                                style="border-color:var(--accent-cyan);background:rgba(0,255,204,0.08);animation-delay:0.1s">
+                            </div>
+                            <div class="nn-node"
+                                style="border-color:var(--accent-cyan);background:rgba(0,255,204,0.08);animation-delay:0.4s">
+                            </div>
+                            <div class="nn-node"
+                                style="border-color:var(--accent-cyan);background:rgba(0,255,204,0.08);animation-delay:0.7s">
+                            </div>
+                            <div class="nn-node"
+                                style="border-color:var(--accent-cyan);background:rgba(0,255,204,0.08);animation-delay:1.0s">
+                            </div>
+                            <div class="nn-node"
+                                style="border-color:var(--accent-cyan);background:rgba(0,255,204,0.08);animation-delay:1.3s">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="nn-arrow">→</div>
+                    <div class="nn-layer">
+                        <span class="nn-layer-label">Hidden<br>Layer 2</span>
+                        <div class="nn-nodes">
+                            <div class="nn-node"
+                                style="border-color:var(--accent-purple);background:rgba(123,47,255,0.08);animation-delay:0.2s">
+                            </div>
+                            <div class="nn-node"
+                                style="border-color:var(--accent-purple);background:rgba(123,47,255,0.08);animation-delay:0.5s">
+                            </div>
+                            <div class="nn-node"
+                                style="border-color:var(--accent-purple);background:rgba(123,47,255,0.08);animation-delay:0.8s">
+                            </div>
+                            <div class="nn-node"
+                                style="border-color:var(--accent-purple);background:rgba(123,47,255,0.08);animation-delay:1.1s">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="nn-arrow">→</div>
+                    <div class="nn-layer">
+                        <span class="nn-layer-label">Output<br>Layer</span>
+                        <div class="nn-nodes">
+                            <div class="nn-node"
+                                style="border-color:var(--accent-orange);background:rgba(255,107,53,0.08);animation-delay:0.3s">
+                            </div>
+                            <div class="nn-node"
+                                style="border-color:var(--accent-orange);background:rgba(255,107,53,0.08);animation-delay:0.6s">
+                            </div>
+                            <div class="nn-node"
+                                style="border-color:var(--accent-orange);background:rgba(255,107,53,0.08);animation-delay:0.9s">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-4" style="margin-top:2rem; padding-top:2rem; border-top:1px solid var(--border-color)">
+                    <div style="text-align:center">
+                        <div class="section-tag" style="margin-bottom:0.5rem">Input</div>
+                        <p style="font-size:0.82rem">Camera frames, lidar scans, IMU readings, microphone audio</p>
+                    </div>
+                    <div style="text-align:center">
+                        <div class="section-tag" style="margin-bottom:0.5rem">Feature Extraction</div>
+                        <p style="font-size:0.82rem">Convolutional layers detect edges, shapes, patterns</p>
+                    </div>
+                    <div style="text-align:center">
+                        <div class="section-tag" style="margin-bottom:0.5rem">Reasoning</div>
+                        <p style="font-size:0.82rem">Dense layers understand context and make predictions</p>
+                    </div>
+                    <div style="text-align:center">
+                        <div class="section-tag" style="margin-bottom:0.5rem">Action</div>
+                        <p style="font-size:0.82rem">Motor commands, speech output, navigation decisions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="usecases-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Applications</span>
+                <h2 class="section-title">AI <span class="highlight">Robot Use Cases</span></h2>
+            </div>
+            <div class="grid-3">
+                <div class="usecase-card animate-on-scroll">
+                    <span class="usecase-icon">🏠</span>
+                    <h3>Home Assistant Robot</h3>
+                    <p>Navigates rooms, recognises family members, answers questions, and automates household tasks
+                        using NLP + vision.</p>
+                </div>
+                <div class="usecase-card animate-on-scroll animate-delay-1">
+                    <span class="usecase-icon">🏭</span>
+                    <h3>Industrial Inspection</h3>
+                    <p>Detects defects on assembly lines using thermal cameras and CNNs. Works 24/7 with zero fatigue.
+                    </p>
+                </div>
+                <div class="usecase-card animate-on-scroll animate-delay-2">
+                    <span class="usecase-icon">🚑</span>
+                    <h3>Search & Rescue</h3>
+                    <p>Navigates disaster zones using SLAM + thermal sensing to find survivors in GPS-denied
+                        environments.</p>
+                </div>
+                <div class="usecase-card animate-on-scroll">
+                    <span class="usecase-icon">🌿</span>
+                    <h3>Agriculture Bot</h3>
+                    <p>Monitors crop health using multispectral cameras, detects pests with vision AI, and navigates
+                        fields autonomously.</p>
+                </div>
+                <div class="usecase-card animate-on-scroll animate-delay-1">
+                    <span class="usecase-icon">🎓</span>
+                    <h3>Education & Research</h3>
+                    <p>Interactive teaching robots that adapt to student behaviour and emotion using facial expression
+                        recognition.</p>
+                </div>
+                <div class="usecase-card animate-on-scroll animate-delay-2">
+                    <span class="usecase-icon">🚗</span>
+                    <h3>Autonomous Vehicles</h3>
+                    <p>Self-driving platforms using lidar + camera fusion, deep learning path planning and obstacle
+                        avoidance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo-text-footer">🤖 ROBOCORE AI</span>
+                    <p>Your complete resource for building AI-powered robots. Every part, every guide, every component
+                        explained.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">🐙</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">💼</a>
+                        <a href="#" class="social-link">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="parts.html">Parts Catalog</a></li>
+                        <li><a href="ai-brain.html">AI Brain</a></li>
+                        <li><a href="build-guide.html">Build Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>AI Topics</h4>
+                    <ul>
+                        <li><a href="#cv">Computer Vision</a></li>
+                        <li><a href="#nlu">Natural Language</a></li>
+                        <li><a href="#nav">Navigation</a></li>
+                        <li><a href="#learn">Robot Learning</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="build-guide.html">Build Guide</a></li>
+                        <li><a href="parts.html?cat=ai">AI Hardware</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 RoboCore AI. Built for the robotics community.</p>
+                <p>Made with ❤️ and code.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+</body>
+
+</html>

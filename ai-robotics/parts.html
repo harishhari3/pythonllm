@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parts Catalog — RoboCore AI</title>
+    <meta name="description"
+        content="Browse the complete robotics parts catalog: motors, sensors, microcontrollers, AI chips, power systems, and more." />
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(123, 47, 255, 0.05));
+            border-bottom: 1px solid var(--border-color);
+            padding: 7rem 0 3rem;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            margin-bottom: 0.75rem;
+        }
+
+        .page-hero p {
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        .catalog-section {
+            padding: 4rem 0 6rem;
+        }
+
+        .parts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 4rem 0;
+            color: var(--text-muted);
+            font-family: var(--font-display);
+            letter-spacing: 0.1em;
+        }
+
+        .category-section-label {
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            margin: 3rem 0 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .category-section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        /* Difficulty Indicator */
+        .difficulty {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 0.75rem;
+        }
+
+        .diff-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border-color);
+        }
+
+        .diff-dot.filled {
+            background: var(--accent-cyan);
+        }
+
+        .diff-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-left: 0.25rem;
+        }
+
+        @media(max-width:768px) {
+            .parts-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:480px) {
+            .parts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon-wrap">🤖</div>
+            <span class="logo-text">ROBOCORE AI</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="parts.html" class="active">Parts Catalog</a></li>
+            <li><a href="ai-brain.html">AI Brain</a></li>
+            <li><a href="build-guide.html">Build Guide</a></li>
+            <li><a href="parts.html" class="nav-cta">Explore Parts</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleNav()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <div class="page-hero">
+        <div class="container">
+            <span class="section-tag">Complete Library</span>
+            <h1 style="margin-top:1rem">Robotics <span class="highlight">Parts Catalog</span></h1>
+            <p>Every component you need for building intelligent robots — from the chassis to the AI processor.</p>
+        </div>
+    </div>
+
+    <!-- Catalog -->
+    <section class="catalog-section">
+        <div class="container">
+
+            <!-- Search & Filter -->
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search components... e.g. servo, lidar, ESP32" />
+            </div>
+
+            <div class="filter-bar" id="filterBar">
+                <button class="filter-btn active" data-cat="all">All Parts</button>
+                <button class="filter-btn" data-cat="motors">⚙️ Motors</button>
+                <button class="filter-btn" data-cat="sensors">📡 Sensors</button>
+                <button class="filter-btn" data-cat="controllers">🖥️ Controllers</button>
+                <button class="filter-btn" data-cat="power">🔋 Power</button>
+                <button class="filter-btn" data-cat="ai">🧠 AI Chips</button>
+                <button class="filter-btn" data-cat="chassis">🦾 Chassis</button>
+                <button class="filter-btn" data-cat="comm">📶 Comms</button>
+                <button class="filter-btn" data-cat="vision">👁️ Vision</button>
+            </div>
+
+            <!-- Parts Grid -->
+            <div class="parts-grid" id="partsGrid">
+                <!-- Parts are injected by JS -->
+            </div>
+
+            <div class="no-results" id="noResults" style="display:none">
+                🤖 No parts found matching your search.
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo-text-footer">🤖 ROBOCORE AI</span>
+                    <p>Your complete resource for building AI-powered robots. Every part, every guide, every component
+                        explained.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">🐙</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">💼</a>
+                        <a href="#" class="social-link">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="parts.html">Parts Catalog</a></li>
+                        <li><a href="ai-brain.html">AI Brain</a></li>
+                        <li><a href="build-guide.html">Build Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#" data-cat-link="motors">Motors</a></li>
+                        <li><a href="#" data-cat-link="sensors">Sensors</a></li>
+                        <li><a href="#" data-cat-link="controllers">Controllers</a></li>
+                        <li><a href="#" data-cat-link="power">Power</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="build-guide.html">Build Guide</a></li>
+                        <li><a href="ai-brain.html">AI Components</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 RoboCore AI. Built for the robotics community.</p>
+                <p>Made with ❤️ and code.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        // Parts Data
+        const PARTS = [
+            // MOTORS
+            { id: 1, cat: 'motors', icon: '⚙️', name: 'DC Gear Motor', desc: 'High-torque brushed DC motor with integrated gearbox. Ideal for differential drive robots and wheeled platforms.', tags: ['Brushed', '12V', 'High Torque'], badgeClass: 'badge-blue', difficulty: 1 },
+            { id: 2, cat: 'motors', icon: '🔄', name: 'Servo Motor (MG996R)', desc: 'Metal gear servo with 10kg/cm torque. Perfect for robotic arms, pan-tilt systems, and steering mechanisms.', tags: ['Metal Gear', '4.8–7.2V', '180°'], badgeClass: 'badge-blue', difficulty: 1 },
+            { id: 3, cat: 'motors', icon: '🌀', name: 'Stepper Motor (NEMA 17)', desc: 'Bipolar stepper motor for precise angular movement without position feedback. Standard in 3D printing and CNC robots.', tags: ['Bipolar', '1.8°/step', 'CNC'], badgeClass: 'badge-blue', difficulty: 2 },
+            { id: 4, cat: 'motors', icon: '⚡', name: 'Brushless BLDC Motor', desc: 'High-speed brushless motor with ESC. Used in drones, wheeled robots, and anywhere requiring high RPM efficiency.', tags: ['Brushless', 'High RPM', 'ESC'], badgeClass: 'badge-blue', difficulty: 3 },
+            { id: 5, cat: 'motors', icon: '🦾', name: 'Dynamixel XM430 Smart Servo', desc: 'Networked smart servo with PID control, torque/position feedback, and daisy-chain RS-485 connectivity.', tags: ['PID', 'RS-485', 'Feedback'], badgeClass: 'badge-purple', difficulty: 3 },
+            { id: 6, cat: 'motors', icon: '💨', name: 'Pneumatic Actuator', desc: 'Compressed air-driven linear actuator for high-force robotic grippers and industrial arms.', tags: ['Pneumatic', 'High Force', 'Linear'], badgeClass: 'badge-orange', difficulty: 4 },
+
+            // SENSORS
+            { id: 7, cat: 'sensors', icon: '📡', name: 'Ultrasonic Sensor (HC-SR04)', desc: 'Measures distance via ultrasonic pulses. 2cm–400cm range. Essential for proximity detection and obstacle avoidance.', tags: ['Distance', '400cm', '5V'], badgeClass: 'badge-cyan', difficulty: 1 },
+            { id: 8, cat: 'sensors', icon: '🌀', name: 'RPLidar A1 (360°)', desc: '360° omnidirectional laser scanner at 8,000 samples/sec. Enables 2D mapping, SLAM, and autonomous navigation.', tags: ['SLAM', '12m Range', 'Mapping'], badgeClass: 'badge-cyan', difficulty: 3 },
+            { id: 9, cat: 'sensors', icon: '🧭', name: 'IMU (MPU-6050)', desc: '6-axis inertial measurement unit combining 3-axis gyroscope and accelerometer for orientation tracking.', tags: ['6-Axis', 'I2C', 'Balance'], badgeClass: 'badge-cyan', difficulty: 2 },
+            { id: 10, cat: 'sensors', icon: '🌡️', name: 'Infrared Sensor (IR)', desc: 'Detects objects and line-following surfaces via reflected infrared light. Ideal for line-tracing robots.', tags: ['IR', 'Line Follow', 'Digital'], badgeClass: 'badge-cyan', difficulty: 1 },
+            { id: 11, cat: 'sensors', icon: '🔴', name: 'Time-of-Flight Sensor (VL53L1X)', desc: 'Laser-based distance sensor accurate to ±5mm at up to 4m. Compact, fast, and precise for close-range measurements.', tags: ['Laser ToF', '4m', '±5mm'], badgeClass: 'badge-cyan', difficulty: 2 },
+            { id: 12, cat: 'sensors', icon: '🌊', name: 'Water/Moisture Sensor', desc: 'Detects water presence for aquatic robots or wet environment detection. Analog output.', tags: ['Analog', 'Environment', '5V'], badgeClass: 'badge-cyan', difficulty: 1 },
+            { id: 13, cat: 'sensors', icon: '💨', name: 'Gas Sensor (MQ-2)', desc: 'Detects LPG, hydrogen, and methane. Used in search & rescue robots for hazardous environment detection.', tags: ['Gas', 'Safety', 'Analog'], badgeClass: 'badge-orange', difficulty: 2 },
+
+            // CONTROLLERS
+            { id: 14, cat: 'controllers', icon: '🎛️', name: 'Arduino Uno R3', desc: 'Open-source microcontroller with ATmega328P. Perfect for beginners and prototyping robotic projects.', tags: ['ATmega328P', '14 I/O pins', 'USB'], badgeClass: 'badge-purple', difficulty: 1 },
+            { id: 15, cat: 'controllers', icon: '🍓', name: 'Raspberry Pi 4', desc: 'Linux-based single-board computer. Runs Python, ROS, and complex AI applications. The brain of advanced robots.', tags: ['ARM Cortex-A72', '4-8GB RAM', 'Linux'], badgeClass: 'badge-purple', difficulty: 2 },
+            { id: 16, cat: 'controllers', icon: '📶', name: 'ESP32 Dev Module', desc: 'Dual-core 240MHz MCU with built-in Wi-Fi and Bluetooth. Ideal for IoT robots and wireless control systems.', tags: ['Wi-Fi', 'BT', 'Dual Core'], badgeClass: 'badge-purple', difficulty: 2 },
+            { id: 17, cat: 'controllers', icon: '⚡', name: 'STM32 Blue Pill', desc: 'High-performance ARM Cortex-M3 microcontroller for real-time control, motor driving, and low-latency tasks.', tags: ['ARM M3', '72MHz', 'RTOS'], badgeClass: 'badge-purple', difficulty: 3 },
+            { id: 18, cat: 'controllers', icon: '🎮', name: 'Arduino Mega 2560', desc: 'Expanded Arduino with 54 digital I/O pins. Great when you need to control many servos or sensors at once.', tags: ['54 I/O', 'UART', 'PWM'], badgeClass: 'badge-purple', difficulty: 1 },
+            { id: 19, cat: 'controllers', icon: '🦋', name: 'BeagleBone Black', desc: 'Industrial-grade SBC with PRU real-time microcontrollers for deterministic robot control timing.', tags: ['PRU', '1GHz', 'Real-Time'], badgeClass: 'badge-purple', difficulty: 3 },
+
+            // POWER
+            { id: 20, cat: 'power', icon: '🔋', name: 'LiPo Battery Pack (3S)', desc: '11.1V 5000mAh lithium polymer battery. High discharge rate (20C) for motors and compute boards simultaneously.', tags: ['11.1V', '5000mAh', '20C'], badgeClass: 'badge-orange', difficulty: 2 },
+            { id: 21, cat: 'power', icon: '⚡', name: 'DC-DC Buck Converter', desc: 'Adjustable step-down voltage regulator. Convert 12V battery to 5V/3.3V for logic boards and sensors.', tags: ['Adjustable', 'Buck', 'Step-Down'], badgeClass: 'badge-orange', difficulty: 1 },
+            { id: 22, cat: 'power', icon: '🛡️', name: 'Battery Management System (BMS)', desc: 'Protects LiPo cells from overcharge, over-discharge, and short circuits. Essential for multi-cell battery packs.', tags: ['Protection', 'Balancing', 'Safety'], badgeClass: 'badge-orange', difficulty: 3 },
+            { id: 23, cat: 'power', icon: '🔌', name: 'Dual H-Bridge (L298N)', desc: 'Motor driver module capable of driving 2 DC motors bidirectionally at up to 2A each.', tags: ['2A', 'Bidirectional', 'PWM'], badgeClass: 'badge-orange', difficulty: 1 },
+            { id: 24, cat: 'power', icon: '☀️', name: 'Solar Power Module', desc: 'Foldable solar panel with charging controller for outdoor autonomous robots requiring self-sustaining power.', tags: ['Solar', 'MPPT', 'Environmental'], badgeClass: 'badge-cyan', difficulty: 3 },
+
+            // AI CHIPS
+            { id: 25, cat: 'ai', icon: '🧠', name: 'NVIDIA Jetson Nano', desc: '472 GFLOPS AI computer with 128-core Maxwell GPU. Runs TensorFlow, PyTorch, and YOLO real-time.', tags: ['472 GFLOPS', 'GPU', 'CUDA'], badgeClass: 'badge-purple', difficulty: 3 },
+            { id: 26, cat: 'ai', icon: '🐠', name: 'Google Coral TPU (USB)', desc: '4 TOPS edge AI accelerator for TensorFlow Lite inference. USB plug-and-play with any Linux SBC.', tags: ['4 TOPS', 'Edge AI', 'TF Lite'], badgeClass: 'badge-cyan', difficulty: 2 },
+            { id: 27, cat: 'ai', icon: '💎', name: 'Intel Neural Compute Stick 2', desc: 'Movidius Myriad X VPU delivering 4 TOPS. Accelerates OpenVINO deep learning models for vision tasks.', tags: ['OpenVINO', '4 TOPS', 'VPU'], badgeClass: 'badge-blue', difficulty: 3 },
+            { id: 28, cat: 'ai', icon: '🚀', name: 'NVIDIA Jetson Xavier NX', desc: '21 TOPS at 10W. Multi-DLA + GPU for full robotics AI pipelines including lidar, vision and planning.', tags: ['21 TOPS', '6-Core CPU', 'ROS2'], badgeClass: 'badge-purple', difficulty: 4 },
+
+            // CHASSIS
+            { id: 29, cat: 'chassis', icon: '🦾', name: '4WD Aluminum Robot Chassis', desc: 'Aluminum alloy 4-wheel drive platform with motor mounts and battery tray. Sturdy base for mobile robots.', tags: ['Aluminum', '4WD', 'Pre-drilled'], badgeClass: 'badge-blue', difficulty: 1 },
+            { id: 30, cat: 'chassis', icon: '🏎️', name: '3D Printed Robot Frame', desc: 'Custom-designed PLA/PETG chassis printed with FDM. Lightweight and fully customizable to your needs.', tags: ['PLA', 'Custom', '3D Print'], badgeClass: 'badge-orange', difficulty: 2 },
+            { id: 31, cat: 'chassis', icon: '🕷️', name: 'Hexapod Chassis Kit', desc: 'Six-legged walking robot platform with servo brackets. Build insect-like locomotion robots.', tags: ['6-Leg', 'Servo Mount', 'Walking'], badgeClass: 'badge-cyan', difficulty: 3 },
+            { id: 32, cat: 'chassis', icon: '✈️', name: 'Carbon Fiber Drone Frame', desc: '250mm FPV racing frame made from carbon fiber composite. Ultra-light and extremely rigid for aerial robots.', tags: ['Carbon Fiber', '250mm', 'Drone'], badgeClass: 'badge-blue', difficulty: 3 },
+
+            // COMMS
+            { id: 33, cat: 'comm', icon: '📶', name: 'LoRa Module (SX1276)', desc: 'Long-range (up to 10km) low-power radio for outdoor robots that need wireless command uplinks.', tags: ['10km Range', 'LoRa', 'Low Power'], badgeClass: 'badge-purple', difficulty: 3 },
+            { id: 34, cat: 'comm', icon: '🔵', name: 'HC-05 Bluetooth Module', desc: 'Classic Bluetooth 2.0 serial module for wireless communication with smartphones or computers.', tags: ['BT 2.0', 'Serial', '10m'], badgeClass: 'badge-blue', difficulty: 1 },
+            { id: 35, cat: 'comm', icon: '🌐', name: 'ROS 2 Middleware', desc: 'Middleware layer enabling standardized communication (topics, services, actions) between robot nodes.', tags: ['ROS 2', 'DDS', 'Software'], badgeClass: 'badge-cyan', difficulty: 4 },
+
+            // VISION
+            { id: 36, cat: 'vision', icon: '📷', name: 'Raspberry Pi Camera v2', desc: '8MP Sony IMX219 camera. 1080p/30fps streaming with full compatibility with Raspberry Pi and Jetson.', tags: ['8MP', '1080p', 'CSI'], badgeClass: 'badge-orange', difficulty: 1 },
+            { id: 37, cat: 'vision', icon: '🌊', name: 'Intel RealSense D435 Depth', desc: 'Stereo depth camera with RGB stream. 30fps at 1280×720, 0.1–10m range. Ideal for 3D scene understanding.', tags: ['Depth', 'Stereo', 'SDK'], badgeClass: 'badge-purple', difficulty: 3 },
+            { id: 38, cat: 'vision', icon: '🔥', name: 'Thermal Camera (AMG8833)', desc: 'Low-cost 8x8 thermal IR array for heat mapping and human detection in dark or obscured environments.', tags: ['Thermal', 'IR', '8x8'], badgeClass: 'badge-orange', difficulty: 2 },
+        ];
+
+        /* ── Render & Filter ── */
+        function getDifficultyHtml(level) {
+            const labels = ['', 'Beginner', 'Easy', 'Intermediate', 'Advanced'];
+            let dots = '';
+            for (let i = 1; i <= 4; i++) {
+                dots += `<div class="diff-dot ${i <= level ? 'filled' : ''}"></div>`;
+            }
+            return `<div class="difficulty">${dots}<span class="diff-label">${labels[level] || ''}</span></div>`;
+        }
+
+        function buildCard(part) {
+            return `
+        <div class="part-card animate-on-scroll" data-cat="${part.cat}" data-name="${part.name.toLowerCase()}">
+          <div class="part-card-img">${part.icon}</div>
+          <div class="part-card-body">
+            <h4>${part.name}</h4>
+            <p>${part.desc}</p>
+            ${getDifficultyHtml(part.difficulty)}
+            <div class="part-card-tags" style="margin-top:1rem">
+              ${part.tags.map(t => `<span class="badge ${part.badgeClass}">${t}</span>`).join('')}
+            </div>
+          </div>
+        </div>`;
+        }
+
+        function render(cat = 'all', query = '') {
+            const grid = document.getElementById('partsGrid');
+            const noRes = document.getElementById('noResults');
+            let filtered = PARTS.filter(p => {
+                const matchCat = cat === 'all' || p.cat === cat;
+                const matchQuery = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noRes.style.display = 'block';
+            } else {
+                noRes.style.display = 'none';
+                grid.innerHTML = filtered.map(buildCard).join('');
+                activateScrollAnimations();
+            }
+        }
+
+        let activeCat = 'all', activeQuery = '';
+
+        // Check URL param
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramCat = urlParams.get('cat');
+        if (paramCat) {
+            activeCat = paramCat;
+            const btn = document.querySelector(`[data-cat="${paramCat}"]`);
+            if (btn) { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+        }
+
+        render(activeCat, activeQuery);
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeCat = btn.dataset.cat;
+                render(activeCat, activeQuery);
+            });
+        });
+
+        // Footer category links
+        document.querySelectorAll('[data-cat-link]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const cat = link.dataset.catLink;
+                activeCat = cat;
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                const btn = document.querySelector(`[data-cat="${cat}"]`);
+                if (btn) btn.classList.add('active');
+                render(activeCat, activeQuery);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Search
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            activeQuery = e.target.value.toLowerCase();
+            render(activeCat, activeQuery);
+        });
+    </script>
+</body>
+
+</html>

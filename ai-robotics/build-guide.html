@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Build Guide — How to Build an AI Robot | RoboCore AI</title>
+    <meta name="description"
+        content="Step-by-step guide to building an AI-powered robot. From planning and part selection to assembly, programming, and deployment." />
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.07), rgba(0, 200, 255, 0.04));
+        }
+
+        /* Stage Cards */
+        .stages-section {
+            padding: 5rem 0;
+        }
+
+        .stage-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--stage-color, var(--accent-blue));
+            opacity: 0.6;
+        }
+
+        .stage-card:hover {
+            border-color: var(--border-glow);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stage-number {
+            font-family: var(--font-display);
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .stage-icon {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .stage-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .stage-card p {
+            font-size: 0.88rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stage-tasks {
+            list-style: none;
+        }
+
+        .stage-tasks li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            padding: 0.45rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .stage-tasks li:last-child {
+            border-bottom: none;
+        }
+
+        .task-check {
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+            border-radius: 4px;
+            border: 1.5px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 2px;
+        }
+
+        .task-check.done {
+            background: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+        }
+
+        .task-check.done::after {
+            content: '✓';
+            font-size: 0.65rem;
+            color: var(--bg-primary);
+            font-weight: 800;
+        }
+
+        .stage-tasks li.completed span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* Featured Timeline */
+        .timeline-section {
+            padding: 0 0 5rem;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* BOM Table */
+        .bom-section {
+            padding: 0 0 5rem;
+        }
+
+        .bom-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .bom-table th {
+            background: rgba(0, 200, 255, 0.05);
+            padding: 1rem 1.2rem;
+            font-family: var(--font-display);
+            font-size: 0.68rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .bom-table td {
+            padding: 0.85rem 1.2rem;
+            font-size: 0.88rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            vertical-align: middle;
+        }
+
+        .bom-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .bom-table tr:hover td {
+            background: rgba(0, 200, 255, 0.025);
+        }
+
+        .bom-table td:nth-child(3) {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+        }
+
+        .bom-total td {
+            border-top: 1px solid var(--border-color);
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+
+        /* Tips Section */
+        .tips-section {
+            padding: 0 0 6rem;
+        }
+
+        .tip-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
+            transition: var(--transition);
+            display: grid;
+            grid-template-columns: 50px 1fr;
+            gap: 1rem;
+            align-items: start;
+        }
+
+        .tip-card:hover {
+            border-color: var(--border-glow);
+            transform: translateX(6px);
+        }
+
+        .tip-number {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, rgba(0, 200, 255, 0.12), rgba(139, 92, 246, 0.12));
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+        }
+
+        .tip-body h4 {
+            font-size: 0.92rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .tip-body p {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+        }
+
+        /* CTA Banner */
+        .cta-section {
+            padding: 0 0 6rem;
+        }
+
+        .cta-banner {
+            background: linear-gradient(135deg,
+                    rgba(0, 200, 255, 0.06) 0%,
+                    rgba(139, 92, 246, 0.06) 50%,
+                    rgba(0, 255, 204, 0.04) 100%);
+            border: 1px solid rgba(0, 200, 255, 0.2);
+            border-radius: var(--radius-xl);
+            padding: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+        }
+
+        .cta-banner h2 {
+            margin-bottom: 1rem;
+        }
+
+        .cta-banner p {
+            max-width: 520px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .cta-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        @media(max-width:768px) {
+            .cta-banner {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo">
+            <div class="logo-icon-wrap">🤖</div>
+            <span class="logo-text">ROBOCORE AI</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="parts.html">Parts Catalog</a></li>
+            <li><a href="ai-brain.html">AI Brain</a></li>
+            <li><a href="build-guide.html" class="active">Build Guide</a></li>
+            <li><a href="parts.html" class="nav-cta">Explore Parts</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+    </nav>
+
+    <!-- Page Hero -->
+    <div class="page-hero">
+        <div class="container">
+            <span class="section-tag">Step-by-Step Guide</span>
+            <h1 style="margin-top:1rem">Build Your <span class="highlight">AI Robot</span></h1>
+            <p style="max-width:580px;margin:1rem auto 0">From a blank table to a fully autonomous robot. Follow our
+                5-stage blueprint to design, assemble, and deploy your very own AI-powered machine.</p>
+        </div>
+    </div>
+
+    <!-- Stage Cards -->
+    <section class="stages-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">5 Stages</span>
+                <h2 class="section-title">The <span class="highlight">Build Process</span></h2>
+                <p class="section-subtitle">Each stage builds on the last, taking you from idea to a working autonomous
+                    robot.</p>
+            </div>
+
+            <div class="grid-3" style="margin-bottom:2rem">
+                <!-- Stage 1 -->
+                <div class="stage-card animate-on-scroll" style="--stage-color:#00c8ff">
+                    <div class="stage-number">Stage 01</div>
+                    <span class="stage-icon">🎯</span>
+                    <h3>Planning & Design</h3>
+                    <p>Define your robot's purpose, constraints, and success criteria before buying a single part.</p>
+                    <ul class="stage-tasks">
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Define robot's purpose and
+                                use case</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Sketch mechanical
+                                concept</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Estimate power budget</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Research existing
+                                solutions</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Define success metrics</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Stage 2 -->
+                <div class="stage-card animate-on-scroll animate-delay-1" style="--stage-color:#00ffcc">
+                    <div class="stage-number">Stage 02</div>
+                    <span class="stage-icon">🛒</span>
+                    <h3>Component Selection</h3>
+                    <p>Choose the right parts for your requirements. Decisions made here affect everything downstream.
+                    </p>
+                    <ul class="stage-tasks">
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Choose microcontroller /
+                                SBC</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Select motors and
+                                drivers</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Pick sensors for
+                                perception</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Select AI compute
+                                module</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Order all components</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="stage-card animate-on-scroll animate-delay-2" style="--stage-color:#8b5cf6">
+                    <div class="stage-number">Stage 03</div>
+                    <span class="stage-icon">🔧</span>
+                    <h3>Hardware Assembly</h3>
+                    <p>Physically build the robot frame, mount components, and wire the electronics safely.</p>
+                    <ul class="stage-tasks">
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Assemble chassis and
+                                frame</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Mount motors and
+                                actuators</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Wire power
+                                distribution</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Connect sensors and
+                                cameras</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Cable management</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid-2" style="max-width:900px;margin:0 auto">
+                <!-- Stage 4 -->
+                <div class="stage-card animate-on-scroll" style="--stage-color:#fb923c">
+                    <div class="stage-number">Stage 04</div>
+                    <span class="stage-icon">🧠</span>
+                    <h3>AI Programming</h3>
+                    <p>Flash firmware, write control code, train or deploy AI models, and integrate all software layers.
+                    </p>
+                    <ul class="stage-tasks">
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Set up OS and dev
+                                environment</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Flash microcontroller
+                                firmware</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Implement motor / sensor
+                                drivers</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Deploy vision / AI
+                                model</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Integrate ROS 2 nodes</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Implement navigation
+                                stack</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Stage 5 -->
+                <div class="stage-card animate-on-scroll animate-delay-1" style="--stage-color:#34d399">
+                    <div class="stage-number">Stage 05</div>
+                    <span class="stage-icon">🚀</span>
+                    <h3>Testing & Deployment</h3>
+                    <p>Systematically test, tune, and validate the robot before real-world deployment.</p>
+                    <ul class="stage-tasks">
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Unit-test each
+                                subsystem</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Integration testing
+                                indoors</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Tune PID / control
+                                loops</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Validate AI model
+                                accuracy</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Field / outdoor test
+                                runs</span>
+                        </li>
+                        <li>
+                            <div class="task-check" onclick="toggleTask(this)"></div><span>Document and iterate</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Detailed Timeline -->
+    <section class="timeline-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Walkthrough</span>
+                <h2 class="section-title">Detailed <span class="highlight">Build Timeline</span></h2>
+                <p class="section-subtitle">A week-by-week breakdown for a beginner-to-intermediate 4WD AI Robot.</p>
+            </div>
+
+            <div class="timeline animate-on-scroll">
+                <div class="step-item">
+                    <div class="step-line"></div>
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Week 1 — Design & Order</h3>
+                        <p>Sketch your robot, list all required components, compare specifications, and place orders.
+                            Set up your development environment (VS Code, Arduino IDE, Python).</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-line"></div>
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Week 2 — Chassis & Power</h3>
+                        <p>Assemble the aluminum chassis, mount the 4 gear motors, install the LiPo battery, wiring
+                            harness, and motor driver (L298N). Verify power rail voltages.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-line"></div>
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Week 3 — Sensors & Controller</h3>
+                        <p>Mount ultrasonic sensors (HC-SR04), IR line sensors, IMU (MPU-6050), and camera module.
+                            Connect all to a Raspberry Pi 4 via GPIO, I2C, and USB. Install ROS 2 Humble.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-line"></div>
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Week 4 — Basic Software</h3>
+                        <p>Write ROS 2 nodes for motor control, sensor reading, and manual teleoperation. Test each
+                            subsystem independently. Implement basic obstacle avoidance.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-line"></div>
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Week 5 — AI Integration</h3>
+                        <p>Deploy YOLO object detection on Raspberry Pi (with Coral TPU accelerator). Integrate vision
+                            pipeline with navigation. Implement person-following or object-avoidance behaviours.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>Week 6 — Test & Tune</h3>
+                        <p>Field testing, PID tuning, edge case handling. Run the robot in various environments and
+                            lighting conditions. Document performance and iterate on weaknesses.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bill of Materials -->
+    <section class="bom-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Shopping List</span>
+                <h2 class="section-title">Starter Bot <span class="highlight">Bill of Materials</span></h2>
+                <p class="section-subtitle">A recommended parts list for building a beginner AI robot platform.</p>
+            </div>
+
+            <div class="animate-on-scroll" style="overflow-x:auto">
+                <table class="bom-table">
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Part Name</th>
+                            <th>Est. Price</th>
+                            <th>Qty</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Microcontroller</td>
+                            <td>Raspberry Pi 4 (4GB)</td>
+                            <td>$55 – $70</td>
+                            <td>1</td>
+                            <td><span class="badge badge-purple">Controller</span></td>
+                        </tr>
+                        <tr>
+                            <td>Co-Processor</td>
+                            <td>Arduino Mega 2560</td>
+                            <td>$15 – $25</td>
+                            <td>1</td>
+                            <td><span class="badge badge-purple">Controller</span></td>
+                        </tr>
+                        <tr>
+                            <td>AI Accelerator</td>
+                            <td>Google Coral USB TPU</td>
+                            <td>$30 – $50</td>
+                            <td>1</td>
+                            <td><span class="badge badge-cyan">AI Chip</span></td>
+                        </tr>
+                        <tr>
+                            <td>Chassis</td>
+                            <td>4WD Aluminum Robot Kit</td>
+                            <td>$20 – $35</td>
+                            <td>1</td>
+                            <td><span class="badge badge-blue">Chassis</span></td>
+                        </tr>
+                        <tr>
+                            <td>Drive Motors</td>
+                            <td>DC Gear Motor (6V)</td>
+                            <td>$3 – $6 ea.</td>
+                            <td>4</td>
+                            <td><span class="badge badge-blue">Motor</span></td>
+                        </tr>
+                        <tr>
+                            <td>Motor Driver</td>
+                            <td>L298N Dual H-Bridge</td>
+                            <td>$3 – $7</td>
+                            <td>2</td>
+                            <td><span class="badge badge-orange">Power</span></td>
+                        </tr>
+                        <tr>
+                            <td>Battery</td>
+                            <td>LiPo 3S 5000mAh (11.1V)</td>
+                            <td>$20 – $40</td>
+                            <td>1</td>
+                            <td><span class="badge badge-orange">Power</span></td>
+                        </tr>
+                        <tr>
+                            <td>DC Converter</td>
+                            <td>Buck Converter (12V→5V)</td>
+                            <td>$3 – $8</td>
+                            <td>2</td>
+                            <td><span class="badge badge-orange">Power</span></td>
+                        </tr>
+                        <tr>
+                            <td>Camera</td>
+                            <td>Raspberry Pi Camera v2</td>
+                            <td>$25 – $35</td>
+                            <td>1</td>
+                            <td><span class="badge badge-orange">Vision</span></td>
+                        </tr>
+                        <tr>
+                            <td>Distance</td>
+                            <td>Ultrasonic HC-SR04</td>
+                            <td>$1 – $3 ea.</td>
+                            <td>3</td>
+                            <td><span class="badge badge-cyan">Sensor</span></td>
+                        </tr>
+                        <tr>
+                            <td>IMU</td>
+                            <td>MPU-6050 (6-Axis)</td>
+                            <td>$3 – $8</td>
+                            <td>1</td>
+                            <td><span class="badge badge-cyan">Sensor</span></td>
+                        </tr>
+                        <tr>
+                            <td>Communication</td>
+                            <td>HC-05 Bluetooth Module</td>
+                            <td>$3 – $8</td>
+                            <td>1</td>
+                            <td><span class="badge badge-blue">Comms</span></td>
+                        </tr>
+                        <tr class="bom-total">
+                            <td colspan="2"><strong>Estimated Total</strong></td>
+                            <td><strong>~$220 – $350</strong></td>
+                            <td colspan="2"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pro Tips -->
+    <section class="tips-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Expert Advice</span>
+                <h2 class="section-title">Pro <span class="highlight">Builder Tips</span></h2>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:1rem;max-width:900px;margin:0 auto">
+                <div class="tip-card animate-on-scroll">
+                    <div class="tip-number">01</div>
+                    <div class="tip-body">
+                        <h4>Always prototype before building</h4>
+                        <p>Breadboard and test every circuit before soldering. A 10-minute prototype saves 2 hours of
+                            debugging.</p>
+                    </div>
+                </div>
+                <div class="tip-card animate-on-scroll animate-delay-1">
+                    <div class="tip-number">02</div>
+                    <div class="tip-body">
+                        <h4>Separate power rails</h4>
+                        <p>Use separate voltage regulators for logic (3.3V/5V) and motors (6–12V). Shared rails cause
+                            brownouts when motors stall.</p>
+                    </div>
+                </div>
+                <div class="tip-card animate-on-scroll animate-delay-2">
+                    <div class="tip-number">03</div>
+                    <div class="tip-body">
+                        <h4>Use ROS 2 from day one</h4>
+                        <p>Building on ROS 2 gives you logging, visualization (RViz), simulation (Gazebo), and a huge
+                            community of packages out of the box.</p>
+                    </div>
+                </div>
+                <div class="tip-card animate-on-scroll animate-delay-3">
+                    <div class="tip-number">04</div>
+                    <div class="tip-body">
+                        <h4>Quantize AI models for edge deployment</h4>
+                        <p>Convert PyTorch/TF models to INT8 using TFLite or ONNX Runtime. Gets 4–8× speedup on edge
+                            hardware like Coral or Jetson.</p>
+                    </div>
+                </div>
+                <div class="tip-card animate-on-scroll animate-delay-4">
+                    <div class="tip-number">05</div>
+                    <div class="tip-body">
+                        <h4>Simulate before you build</h4>
+                        <p>Use Gazebo or Webots to simulate your robot before physical assembly. Catch algorithm bugs
+                            without burning motors or crashing hardware.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-banner animate-on-scroll">
+                <span class="section-tag">Ready to Build?</span>
+                <h2 class="section-title" style="margin-top:1rem">Start Your <span class="highlight">Robot
+                        Project</span></h2>
+                <p>Browse our complete parts catalog to find every component you need, or dive into the AI Brain section
+                    to understand how to make your robot intelligent.</p>
+                <div class="cta-actions">
+                    <a href="parts.html" class="btn btn-primary">🔧 Browse Parts</a>
+                    <a href="ai-brain.html" class="btn btn-outline">🧠 AI Components</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo-text-footer">🤖 ROBOCORE AI</span>
+                    <p>Your complete resource for building AI-powered robots. Every part, every guide, every component
+                        explained.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">🐙</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">💼</a>
+                        <a href="#" class="social-link">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="parts.html">Parts Catalog</a></li>
+                        <li><a href="ai-brain.html">AI Brain</a></li>
+                        <li><a href="build-guide.html">Build Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Build Stages</h4>
+                    <ul>
+                        <li><a href="#">Planning</a></li>
+                        <li><a href="#">Component Selection</a></li>
+                        <li><a href="#">Assembly</a></li>
+                        <li><a href="#">AI Programming</a></li>
+                        <li><a href="#">Testing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">ROS 2 Docs</a></li>
+                        <li><a href="#">Gazebo Simulator</a></li>
+                        <li><a href="#">Arduino Tutorials</a></li>
+                        <li><a href="#">Community Forum</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 RoboCore AI. Built for the robotics community.</p>
+                <p>Made with ❤️ and code.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        function toggleTask(el) {
+            el.classList.toggle('done');
+            const li = el.closest('li');
+            if (li) li.classList.toggle('completed');
+        }
+    </script>
+</body>
+
+</html>
