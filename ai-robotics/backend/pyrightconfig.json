@@ -1,0 +1,6 @@
+{
+  "include": ["."],
+  "venvPath": ".",
+  "pythonVersion": "3.11",
+  "extraPaths": ["."]
+}
